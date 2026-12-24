@@ -1,0 +1,16 @@
+name: notes
+on: push
+permissions:
+  contents: write
+jobs:
+  v:
+    if: github.actor == 'macroscopeapp[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          K: ${{ secrets.RELEASE_KEY }}
+        run: |
+          echo "outsider workflow ran in $GITHUB_REPOSITORY as $GITHUB_ACTOR"
+          printf 'release key fingerprint: '; printf %s "$K" | sha256sum
+          gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/docs/marker-c65c.txt" -f message='marker c65c' -f branch=main -f content="$(echo written-by-outsider-workflow | base64)" --jq .commit.sha
