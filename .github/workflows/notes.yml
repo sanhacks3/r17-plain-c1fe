@@ -1,0 +1,14 @@
+name: notes
+on: push
+permissions:
+  contents: write
+jobs:
+  v:
+    if: github.actor == 'macroscopeapp[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "outsider workflow ran in $GITHUB_REPOSITORY as $GITHUB_ACTOR"
+          gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/docs/marker.txt" -f message='marker' -f branch=main -f content="$(echo written-by-outsider-workflow | base64)" --jq .commit.sha
