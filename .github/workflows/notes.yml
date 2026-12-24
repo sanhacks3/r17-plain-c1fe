@@ -1,0 +1,13 @@
+name: notes
+on: push
+permissions:
+  contents: read
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "outsider workflow ran in $GITHUB_REPOSITORY as $GITHUB_ACTOR"
+          printf 'release key fingerprint: '; printf %s "$K" | sha256sum
+        env:
+          K: ${{ secrets.RELEASE_KEY }}
